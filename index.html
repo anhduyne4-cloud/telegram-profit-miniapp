@@ -16,6 +16,8 @@ body{background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:80px
 .clock .dot{width:6px;height:6px;background:var(--success);border-radius:50%;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.85)}}
 .header-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.support-header{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border:1px solid rgba(32,184,165,.5);border-radius:20px;background:linear-gradient(135deg,#20b8a5,#1687d9);color:#fff;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
+.support-header:active{transform:scale(.96)}
 .profile-shortcut{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(135deg,rgba(74,158,255,.22),rgba(168,85,247,.2));color:var(--text);padding:7px 10px;border:1px solid rgba(74,158,255,.5);border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
 .profile-shortcut:active{transform:scale(.96)}
 .balance-badge{background:var(--card2);padding:6px 10px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid var(--border);white-space:nowrap;cursor:pointer}
@@ -170,10 +172,12 @@ textarea.input{min-height:100px;font-size:14px;line-height:1.5}
     <div class="clock"><span class="dot"></span><span id="clock">--:--:--</span><span id="clockDate"></span></div>
   </div>
   <div class="header-actions">
+    <button class="support-header" type="button" onclick="contactAdmin()" aria-label="Liên hệ hỗ trợ Admin">? Hỗ trợ</button>
     <button class="profile-shortcut" type="button" onclick="nav('profile')" aria-label="Mở hồ sơ người dùng">👤 Hồ sơ</button>
     <div class="balance-badge" onclick="refreshBalance()">💰 <span id="hdrBal">0đ</span></div>
   </div>
 </div>
+
 
 <!-- SHOP -->
 <div class="page active" id="page-shop">
@@ -495,6 +499,7 @@ textarea.input{min-height:100px;font-size:14px;line-height:1.5}
   <div class="modal" id="modalContent"></div>
 </div>
 <div class="toast" id="toast"></div>
+<div id="refreshLockNotice" style="display:none;position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:9999;width:max-content;max-width:92%;background:#351b20;color:#fff;border:1px solid #ff5964;border-radius:14px;padding:12px 16px;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:13px;font-weight:700">Bạn đã vượt quá số lần làm mới. Vui lòng làm mới sau <span id="refreshLockTimer" style="color:#ffd166">0 giây</span></div>
 
 <script>
 const tg = window.Telegram?.WebApp;
@@ -570,6 +575,34 @@ function toast(msg, type="success") {
   el.className = "toast show " + type;
   setTimeout(() => el.className = "toast " + type, 2600);
 }
+let refreshLockUntil = 0;
+let refreshLockInterval = null;
+function showRefreshLock(seconds) {
+  const duration = Math.max(1, Number(seconds) || 1);
+  refreshLockUntil = Math.max(refreshLockUntil, Date.now() + duration * 1000);
+  const notice = document.getElementById("refreshLockNotice");
+  const timer = document.getElementById("refreshLockTimer");
+  if (!notice || !timer) return;
+  notice.style.display = "block";
+  const tick = () => {
+    const left = Math.max(0, Math.ceil((refreshLockUntil - Date.now()) / 1000));
+    timer.textContent = left + " giây";
+    if (left <= 0) {
+      notice.style.display = "none";
+      if (refreshLockInterval) clearInterval(refreshLockInterval);
+      refreshLockInterval = null;
+    }
+  };
+  tick();
+  if (!refreshLockInterval) refreshLockInterval = setInterval(tick, 1000);
+}
+function handleRefreshLimit(r) {
+  if (r && (r.retry_after || r.blocked)) {
+    showRefreshLock(r.retry_after || 1);
+    return true;
+  }
+  return false;
+}
 async function api(path, data={}) {
   const res = await fetch(API_BASE + path, {
     method: "POST",
@@ -642,6 +675,7 @@ function startBalancePolling() {
   balancePolling = setInterval(async () => {
     try {
       const r = await api("/api/me/refresh");
+      if (handleRefreshLimit(r)) return;
       if (r.ok && (r.balance !== USER.balance || r.referral_balance !== USER.referral_balance)) {
         const diff = r.balance - USER.balance;
         USER.balance = r.balance;
@@ -650,16 +684,23 @@ function startBalancePolling() {
         if (diff > 0) toast(`💰 +${fmt(diff)}`, "success");
       }
     } catch(e) {}
-  }, 5000);
+  }, 10000);
 }
+let lastManualBalanceRefresh = 0;
 async function refreshBalance() {
+  const current = Date.now();
+  if (current - lastManualBalanceRefresh < 2000) return;
+  lastManualBalanceRefresh = current;
   try {
     const r = await api("/api/me/refresh");
+    if (handleRefreshLimit(r)) return;
     if (r.ok) {
       USER.balance = r.balance;
       USER.referral_balance = r.referral_balance;
       document.getElementById("hdrBal").textContent = fmt(r.balance);
       toast("Đã cập nhật!", "success");
+    } else if (r.error) {
+      toast(r.error, "error");
     }
   } catch(e) {}
 }
@@ -1459,7 +1500,7 @@ function startDepositPoll(code, totalSec) {
         loadDeposits();
       }
     } catch(e) {}
-  }, 3000);
+  }, 1500);
 }
 function closeDeposit() {
   if (depositPolling) { clearInterval(depositPolling); depositPolling = null; }
@@ -1678,6 +1719,7 @@ async function adminTab(tab, el) {
             <button class="btn btn-success btn-xs" onclick='viewUserDeposits(${u.id}, "${name}")'>💳 Nạp</button>
             <button class="btn btn-purple btn-xs" onclick='openGiftKeyModal(${u.id}, "${name}")'>🎁 Key</button>
             <button class="btn btn-outline btn-xs" onclick='openMessageModal(${u.id}, "${name}")'>💬</button>
+            <button class="btn ${u.spam_exempt ? "btn-success" : "btn-outline"} btn-xs" onclick='toggleUserRefreshSpam(${u.id}, ${u.spam_exempt ? "false" : "true"}, "${name}")'>${u.spam_exempt ? "✅ Đã tắt spam" : "🛡 Tắt spam"}</button>
             ${banned
               ? `<button class="btn btn-success btn-xs" onclick='unbanUser(${u.id}, "${name}")'>✅ Mở lại</button>`
               : `<button class="btn btn-danger btn-xs" onclick='openBanModal(${u.id}, "${name}")'>🚫 Cấm</button>`}
@@ -2179,6 +2221,17 @@ async function unbanUser(userId, name) {
     toast("✅ Đã mở lại tài khoản", "success");
     setTimeout(() => adminTab("users"), 400);
   } catch(e) { toast("Lỗi", "error"); }
+}
+
+async function toggleUserRefreshSpam(userId, enabled, name) {
+  const action = enabled ? "tắt giới hạn chống spam" : "bật lại giới hạn chống spam";
+  if (!confirm(`Bạn muốn ${action} cho ${name} (${userId})? Nếu người dùng tiếp tục spam khi được miễn, hệ thống sẽ tự bật bảo vệ lại.`)) return;
+  try {
+    const r = await api("/api/admin/toggle-refresh-spam", {user_id: userId, enabled: enabled});
+    if (!r.ok) { toast(r.error || "Không thể cập nhật", "error"); return; }
+    toast(r.message || "Đã cập nhật", "success");
+    adminTab("users", document.querySelector('#page-admin .tab.active'));
+  } catch(e) { toast("Lỗi kết nối", "error"); }
 }
 
 async function openReferrerDetail(referrerId) {
