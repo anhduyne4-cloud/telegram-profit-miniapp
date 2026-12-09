@@ -9,20 +9,19 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 :root{--bg:#0f1117;--card:#1a1d28;--card2:#232735;--border:#2a2f3e;--text:#e8ecf4;--muted:#8b93a8;--primary:#4a9eff;--success:#25d366;--danger:#ff4757;--gold:#ffd700}
 body{background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:80px;font-size:14px}
-.header{padding:13px 16px 11px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:10;gap:9px}
-.header-left{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;flex:1 0 100%;width:100%}
-.logo{font-weight:850;font-size:23px;letter-spacing:1.1px;background:linear-gradient(135deg,#4a9eff,#48d9d0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;display:flex;align-items:center;gap:5px}.ocean-wave{width:25px;height:17px;flex:0 0 25px;overflow:visible}.ocean-wave path{fill:none;stroke:#35c9e8;stroke-width:2.1;stroke-linecap:round;stroke-dasharray:22 8;animation:seaFlow 2.4s linear infinite}.ocean-wave path.wave-back{stroke:#397be9;opacity:.8;animation-duration:3.2s;animation-direction:reverse}.ocean-wave-right{transform:scaleX(-1)}.ocean-wave-right path{animation-delay:-.7s}.ocean-wave-right path.wave-back{animation-delay:-1.1s}@keyframes seaFlow{to{stroke-dashoffset:-60}}
-.clock{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:5px;line-height:1.2}
+.header{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:10;gap:8px}
+.header-left{display:flex;flex-direction:column;gap:2px;min-width:0}
+.logo{font-weight:700;font-size:17px;background:linear-gradient(135deg,#4a9eff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
+.clock{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
 .clock .dot{width:6px;height:6px;background:var(--success);border-radius:50%;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.85)}}
-.header-actions{display:flex;align-items:center;justify-content:center;gap:7px;flex:1 0 100%;width:100%;min-width:0}
-.support-header{display:inline-flex;align-items:center;gap:3px;padding:5px 7px;border:1px solid rgba(32,184,165,.5);border-radius:20px;background:linear-gradient(135deg,#20b8a5,#1687d9);color:#fff;font-size:10px;font-weight:750;white-space:nowrap;cursor:pointer;flex:0 0 auto}
+.header-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.support-header{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border:1px solid rgba(32,184,165,.5);border-radius:20px;background:linear-gradient(135deg,#20b8a5,#1687d9);color:#fff;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
 .support-header:active{transform:scale(.96)}
-.profile-shortcut{display:inline-flex;align-items:center;justify-content:center;gap:3px;background:linear-gradient(135deg,rgba(74,158,255,.22),rgba(168,85,247,.2));color:var(--text);padding:5px 7px;border:1px solid rgba(74,158,255,.5);border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap;cursor:pointer;flex:0 0 auto}
+.profile-shortcut{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(135deg,rgba(74,158,255,.22),rgba(168,85,247,.2));color:var(--text);padding:7px 10px;border:1px solid rgba(74,158,255,.5);border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
 .profile-shortcut:active{transform:scale(.96)}
-.balance-badge{background:var(--card2);padding:5px 7px;border-radius:20px;font-size:10px;font-weight:600;border:1px solid var(--border);white-space:nowrap;cursor:pointer;flex:0 0 auto}
+.balance-badge{background:var(--card2);padding:6px 10px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid var(--border);white-space:nowrap;cursor:pointer}
 .balance-badge span{color:var(--success)}
-@media(max-width:420px){.header{padding:12px 10px 10px;gap:8px}.header-left{flex:1 0 100%;width:100%}.logo{font-size:22px;letter-spacing:.9px;gap:6px}.ocean-wave{width:23px;flex-basis:23px}.clock{font-size:10px}.header-actions{width:100%;justify-content:center;gap:6px}.support-header,.profile-shortcut{font-size:11px;padding:6px 9px;gap:3px}.balance-badge{font-size:10px;padding:6px 8px}}
 .page{padding:16px;display:none}
 .page.active{display:block}
 .section-title{font-size:16px;font-weight:700;margin:8px 0 12px;display:flex;align-items:center;gap:8px;justify-content:space-between}
@@ -169,7 +168,7 @@ textarea.input{min-height:100px;font-size:14px;line-height:1.5}
 
 <div class="header">
   <div class="header-left">
-    <div class="logo"><svg class="ocean-wave" viewBox="0 0 32 20" aria-hidden="true"><path class="wave-back" d="M1 7 C5 2 9 12 13 7 S21 2 25 7 S29 10 31 7"/><path d="M1 14 C5 9 9 19 13 14 S21 9 25 14 S29 17 31 14"/></svg><span>ATLANTIS SHOP</span><svg class="ocean-wave ocean-wave-right" viewBox="0 0 32 20" aria-hidden="true"><path class="wave-back" d="M1 7 C5 2 9 12 13 7 S21 2 25 7 S29 10 31 7"/><path d="M1 14 C5 9 9 19 13 14 S21 9 25 14 S29 17 31 14"/></svg></div>
+    <div class="logo">⚡ ATLANTIS SHOP</div>
     <div class="clock"><span class="dot"></span><span id="clock">--:--:--</span><span id="clockDate"></span></div>
   </div>
   <div class="header-actions">
@@ -428,7 +427,7 @@ textarea.input{min-height:100px;font-size:14px;line-height:1.5}
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
       <div>
         <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Giá mỗi link</div>
-        <div style="font-size:20px;font-weight:700;color:var(--gold)" id="gsmmobiPrice">44.000đ</div>
+        <div style="font-size:20px;font-weight:700;color:var(--gold)" id="gsmmobiPrice">42.000đ</div>
       </div>
       <div style="text-align:right">
         <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Kho còn</div>
@@ -454,7 +453,7 @@ textarea.input{min-height:100px;font-size:14px;line-height:1.5}
     </div>
     <div class="info-row"><span>💳 Số dư</span><span id="gsmmobiBalance">--</span></div>
     <div style="font-size:11px;color:var(--muted);margin:4px 0 8px;text-align:right">⚠️ Ví HH không dùng cho GSM</div>
-    <div class="info-row"><span>Tổng tiền</span><span style="color:var(--gold);font-weight:700" id="gsmmobiTotal">44.000đ</span></div>
+    <div class="info-row"><span>Tổng tiền</span><span style="color:var(--gold);font-weight:700" id="gsmmobiTotal">42.000đ</span></div>
     <button class="btn btn-success btn-block" style="margin-top:14px" onclick="buyGsm('mobi')">✅ Mua GSM MOBI+VINA</button>
   </div>
 
@@ -519,7 +518,7 @@ let REF_DATA = null;
 let GSM_STATE = {
   "15": { price: 26000, stock: 0, qty: 1, label: "GSM 15 tin" },
   "25": { price: 36000, stock: 0, qty: 1, label: "GSM 25 tin" },
-  "mobi": { price: 44000, stock: 0, qty: 1, label: "GSM MOBI+VINA" },
+  "mobi": { price: 42000, stock: 0, qty: 1, label: "GSM MOBI+VINA" },
 };
 
 if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor?.("#0f1117"); tg.setBackgroundColor?.("#0f1117"); }
@@ -1821,7 +1820,7 @@ async function renderAdminGsm(box) {
   const types = stats.types || {};
   const s15 = types["15"] || {total:0,available:0,sold:0,revenue:0,cost:0,profit:0,total_orders:0};
   const s25 = types["25"] || {total:0,available:0,sold:0,revenue:0,cost:0,profit:0,total_orders:0};
-  const sv = types["mobi"] || {total:0,available:0,sold:0,revenue:0,cost:0,profit:0,total_orders:0,price:44000,cost_per_link:34000};
+  const sv = types["mobi"] || {total:0,available:0,sold:0,revenue:0,cost:0,profit:0,total_orders:0,price:42000,cost_per_link:28000};
   const defaultExp = new Date(Date.now() + 30 * 86400 * 1000);
   const defaultExpStr = defaultExp.toISOString().slice(0, 16);
 
@@ -1884,11 +1883,11 @@ async function renderAdminGsm(box) {
         <div class="stock-tag">Kho: ${sv.available}</div>
       </div>
       <div style="font-size:11px;color:var(--muted);margin-bottom:8px">Mỗi dòng 1 link GSM MOBI+VINA</div>
-      <div class="info-row"><span>Giá vốn</span><b>${fmt(sv.cost_per_link || 34000)}</b></div>
+      <div class="info-row"><span>Giá vốn</span><b>${fmt(sv.cost_per_link || 28000)}</b></div>
       <div style="font-weight:600;font-size:12px;margin:8px 0 4px">💰 Giá bán GSM MOBI+VINA</div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
         <button class="btn btn-outline btn-xs" onclick="adminAdjustGsmPrice('mobi',-500)">−500</button>
-        <input class="input" id="gsmmobiPriceInput" type="number" min="25000" max="1000000" step="500" value="${sv.price || 44000}" style="text-align:center;max-width:130px">
+        <input class="input" id="gsmmobiPriceInput" type="number" min="28000" max="1000000" step="500" value="${sv.price || 42000}" style="text-align:center;max-width:130px">
         <button class="btn btn-outline btn-xs" onclick="adminAdjustGsmPrice('mobi',500)">+500</button>
         <button class="btn btn-success btn-xs" onclick="adminSetGsmPrice('mobi')">Lưu giá</button>
       </div>
@@ -1922,15 +1921,15 @@ async function renderAdminGsm(box) {
 function adminAdjustGsmPrice(gsmType, delta) {
   const input = document.getElementById(`gsm${gsmType}PriceInput`);
   if (!input) return;
-  const minPrices = {"15": 20000, "25": 21000, "mobi": 34000};
-  const defaults = {"15": 26000, "25": 28000, "mobi": 44000};
+  const minPrices = {"15": 20000, "25": 21000, "mobi": 28000};
+  const defaults = {"15": 26000, "25": 28000, "mobi": 42000};
   const current = parseInt(input.value || String(defaults[gsmType]), 10) || defaults[gsmType];
   input.value = Math.max(minPrices[gsmType], Math.min(1000000, current + delta));
 }
 async function adminSetGsmPrice(gsmType) {
   const input = document.getElementById(`gsm${gsmType}PriceInput`);
   if (!input) return;
-  const minPrices = {"15": 20000, "25": 21000, "mobi": 34000};
+  const minPrices = {"15": 20000, "25": 21000, "mobi": 28000};
   const labels = {"15": "GSM 15 tin", "25": "GSM 25 tin", "mobi": "GSM MOBI+VINA"};
   const minPrice = minPrices[gsmType];
   const price = parseInt(input.value || "0", 10);
