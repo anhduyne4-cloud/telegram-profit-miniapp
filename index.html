@@ -427,7 +427,7 @@ textarea.input{min-height:100px;font-size:14px;line-height:1.5}
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
       <div>
         <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Giá mỗi link</div>
-        <div style="font-size:20px;font-weight:700;color:var(--gold)" id="gsmmobiPrice">42.000đ</div>
+        <div style="font-size:20px;font-weight:700;color:var(--gold)" id="gsmmobiPrice">45.000đ</div>
       </div>
       <div style="text-align:right">
         <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Kho còn</div>
@@ -453,7 +453,7 @@ textarea.input{min-height:100px;font-size:14px;line-height:1.5}
     </div>
     <div class="info-row"><span>💳 Số dư</span><span id="gsmmobiBalance">--</span></div>
     <div style="font-size:11px;color:var(--muted);margin:4px 0 8px;text-align:right">⚠️ Ví HH không dùng cho GSM</div>
-    <div class="info-row"><span>Tổng tiền</span><span style="color:var(--gold);font-weight:700" id="gsmmobiTotal">42.000đ</span></div>
+    <div class="info-row"><span>Tổng tiền</span><span style="color:var(--gold);font-weight:700" id="gsmmobiTotal">45.000đ</span></div>
     <button class="btn btn-success btn-block" style="margin-top:14px" onclick="buyGsm('mobi')">✅ Mua GSM MOBI+VINA</button>
   </div>
 
@@ -518,7 +518,7 @@ let REF_DATA = null;
 let GSM_STATE = {
   "15": { price: 26000, stock: 0, qty: 1, label: "GSM 15 tin" },
   "25": { price: 36000, stock: 0, qty: 1, label: "GSM 25 tin" },
-  "mobi": { price: 42000, stock: 0, qty: 1, label: "GSM MOBI+VINA" },
+  "mobi": { price: 45000, stock: 0, qty: 1, label: "GSM MOBI+VINA" },
 };
 
 if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor?.("#0f1117"); tg.setBackgroundColor?.("#0f1117"); }
@@ -1820,7 +1820,7 @@ async function renderAdminGsm(box) {
   const types = stats.types || {};
   const s15 = types["15"] || {total:0,available:0,sold:0,revenue:0,cost:0,profit:0,total_orders:0};
   const s25 = types["25"] || {total:0,available:0,sold:0,revenue:0,cost:0,profit:0,total_orders:0};
-  const sv = types["mobi"] || {total:0,available:0,sold:0,revenue:0,cost:0,profit:0,total_orders:0,price:42000,cost_per_link:28000};
+  const sv = types["mobi"] || {total:0,available:0,sold:0,revenue:0,cost:0,profit:0,total_orders:0,price:45000,cost_per_link:28000};
   const defaultExp = new Date(Date.now() + 30 * 86400 * 1000);
   const defaultExpStr = defaultExp.toISOString().slice(0, 16);
 
@@ -1887,7 +1887,7 @@ async function renderAdminGsm(box) {
       <div style="font-weight:600;font-size:12px;margin:8px 0 4px">💰 Giá bán GSM MOBI+VINA</div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
         <button class="btn btn-outline btn-xs" onclick="adminAdjustGsmPrice('mobi',-500)">−500</button>
-        <input class="input" id="gsmmobiPriceInput" type="number" min="28000" max="1000000" step="500" value="${sv.price || 42000}" style="text-align:center;max-width:130px">
+        <input class="input" id="gsmmobiPriceInput" type="number" min="28000" max="1000000" step="500" value="${sv.price || 45000}" style="text-align:center;max-width:130px">
         <button class="btn btn-outline btn-xs" onclick="adminAdjustGsmPrice('mobi',500)">+500</button>
         <button class="btn btn-success btn-xs" onclick="adminSetGsmPrice('mobi')">Lưu giá</button>
       </div>
@@ -1922,7 +1922,7 @@ function adminAdjustGsmPrice(gsmType, delta) {
   const input = document.getElementById(`gsm${gsmType}PriceInput`);
   if (!input) return;
   const minPrices = {"15": 20000, "25": 21000, "mobi": 28000};
-  const defaults = {"15": 26000, "25": 28000, "mobi": 42000};
+  const defaults = {"15": 26000, "25": 28000, "mobi": 45000};
   const current = parseInt(input.value || String(defaults[gsmType]), 10) || defaults[gsmType];
   input.value = Math.max(minPrices[gsmType], Math.min(1000000, current + delta));
 }
