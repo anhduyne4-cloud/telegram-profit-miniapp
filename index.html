@@ -343,7 +343,8 @@ textarea.input{min-height:100px;font-size:14px;line-height:1.5}
     <button class="btn btn-outline btn-xs" onclick="loadGsmInfo();loadGsmOrders()">🔄</button>
   </div>
 
-  <div class="card gsm-card-15">
+  <div id="gsmClosedNotice" class="empty" hidden style="margin:12px 0">Hiện tất cả kho GSM đang tạm ngưng bán. Vui lòng quay lại sau.</div>
+  <div class="card gsm-card-15" id="gsm-card-15">
     <div class="product-head">
       <div class="product-name">📱 GSM 15 tin</div>
       <div class="stock-tag" id="gsm15StockTag">Kho: --</div>
@@ -381,7 +382,7 @@ textarea.input{min-height:100px;font-size:14px;line-height:1.5}
     <button class="btn btn-success btn-block" style="margin-top:14px" onclick="buyGsm('15')">✅ Mua GSM 15 tin</button>
   </div>
 
-  <div class="card gsm-card-25">
+  <div class="card gsm-card-25" id="gsm-card-25">
     <div class="product-head">
       <div class="product-name">📱 GSM 25 tin</div>
       <div class="stock-tag" id="gsm25StockTag" style="background:rgba(255,215,0,.15);color:var(--gold)">Kho: --</div>
@@ -979,7 +980,7 @@ async function loadGsmInfo() {
       GSM_STATE[t].enabled = info.enabled !== false;
       const card = document.getElementById(`gsm-card-${t}`);
       const buyButton = card?.querySelector('button[onclick^="buyGsm"]');
-      if (card) card.style.opacity = GSM_STATE[t].enabled ? "1" : ".62";
+      if (card) { card.hidden = !GSM_STATE[t].enabled; card.style.opacity = "1"; }
       if (buyButton) { buyButton.disabled = !GSM_STATE[t].enabled; buyButton.textContent = GSM_STATE[t].enabled ? `✅ Mua ${GSM_STATE[t].label}` : `⛔ ${GSM_STATE[t].label} đang tạm ngưng`; }
       const priceEl = document.getElementById(`gsm${t}Price`);
       const stockEl = document.getElementById(`gsm${t}Stock`);
@@ -1009,6 +1010,9 @@ async function loadGsmInfo() {
         } else { cdBox.style.display = "none"; }
       }
     }
+    const anyEnabled = ["15", "25", "mobi", "vina"].some(t => GSM_STATE[t]?.enabled);
+    const closedNotice = document.getElementById("gsmClosedNotice");
+    if (closedNotice) closedNotice.hidden = anyEnabled;
     updateGsmTotals();
     startCountdowns();
   } catch(e) {}
